@@ -1,0 +1,205 @@
+{
+  "source": "Actual web/client.js in Chromium; fixture data from contextData; not a live-host or physical-device test",
+  "checks": [
+    {
+      "width": 320,
+      "lang": "zh",
+      "dark": false,
+      "tab": 0,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "lang": "zh",
+      "dark": false,
+      "tab": 1,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "lang": "zh",
+      "dark": false,
+      "tab": 2,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "lang": "zh",
+      "dark": false,
+      "tab": 3,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "lang": "zh",
+      "dark": false,
+      "tab": 4,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "lang": "zh",
+      "dark": false,
+      "tab": 5,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "lang": "zh",
+      "dark": false,
+      "tab": 6,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "dark": true,
+      "tab": 0,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "dark": true,
+      "tab": 1,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "dark": true,
+      "tab": 2,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "dark": true,
+      "tab": 3,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "dark": true,
+      "tab": 4,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "dark": true,
+      "tab": 5,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "dark": true,
+      "tab": 6,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "zh",
+      "dark": true,
+      "tab": 0,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "zh",
+      "dark": true,
+      "tab": 1,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "zh",
+      "dark": true,
+      "tab": 2,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "zh",
+      "dark": true,
+      "tab": 3,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "zh",
+      "dark": true,
+      "tab": 4,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "zh",
+      "dark": true,
+      "tab": 5,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "lang": "zh",
+      "dark": true,
+      "tab": 6,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "dark": false,
+      "tab": 0,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "dark": false,
+      "tab": 1,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "dark": false,
+      "tab": 2,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "dark": false,
+      "tab": 3,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "dark": false,
+      "tab": 4,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "dark": false,
+      "tab": 5,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "dark": false,
+      "tab": 6,
+      "overflow": false
+    }
+  ],
+  "staleResponse": true,
+  "preferences": true,
+  "keyboard": true,
+  "errors": []
+}

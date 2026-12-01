@@ -1,0 +1,62 @@
+{
+  "name": "dshgo-context-panel",
+  "version": "0.1.0",
+  "description": "Native context monitor for DSH Go: usage trends, tools, files, compaction and bounded local insights.",
+  "homepage": "https://github.com/LingMowen/dshgo-context-panel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LingMowen/dshgo-context-panel.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./web/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "web",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node ../dsh-Go/sdk/plugin-kit/bin/check.mjs ."
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "上下文", "en": "Context" },
+    "icon": "chart",
+    "contributes": {
+      "composer.strip": [
+        { "id": "context-strip", "icon": "chart", "panel": "context" }
+      ],
+      "panels": [
+        { "id": "context", "title": { "zh": "上下文", "en": "Context" }, "icon": "chart", "placement": ["session.tab", "features"] }
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0"
+  }
+}

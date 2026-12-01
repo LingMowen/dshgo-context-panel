@@ -1,0 +1,100 @@
+{
+  "renderer": "App PluginView",
+  "theme": "dark",
+  "locale": "zh-CN",
+  "budget": "panel",
+  "width": 390.0,
+  "height": 1600.0,
+  "textScale": 1.0,
+  "remainingScrollExtent": 0.0,
+  "viewportOnly": true,
+  "hostConnected": false,
+  "assetResolverInstalled": false,
+  "fatal": false,
+  "issues": [
+    {
+      "path": "view.accent",
+      "message": "dark：#4B67B4 已校正为 #7B8FC8，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].items[4].children[2].style.color",
+      "message": "light：#AA7900 已校正为 #976C00，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].items[4].children[2].style.color",
+      "message": "dark：#AA7900 已校正为 #B48A1F，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.accent",
+      "message": "dark：#4B67B4 已校正为 #899BCE，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[0].children[0].style.color",
+      "message": "light：#AA7900 已校正为 #8C6300，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[0].children[0].style.color",
+      "message": "dark：#AA7900 已校正为 #BD9738，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[0].children[1].style.color",
+      "message": "light：#AA7900 已校正为 #8C6300，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[0].children[1].style.color",
+      "message": "dark：#AA7900 已校正为 #BD9738，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].style.color",
+      "message": "light：#AA7900 已校正为 #8C6300，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].style.color",
+      "message": "dark：#AA7900 已校正为 #BD9738，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].palette[1]",
+      "message": "light：#DC6530 已校正为 #DA6430，对比度至少 3:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].palette[3]",
+      "message": "light：#B88000 已校正为 #B47D00，对比度至少 3:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].palette.other",
+      "message": "light：#9AA0AA 已校正为 #828890，对比度至少 3:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].palette.other",
+      "message": "dark：#6B707A 已校正为 #797D86，对比度至少 3:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[2].style.color",
+      "message": "light：#AA7900 已校正为 #976C00，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[2].style.color",
+      "message": "dark：#AA7900 已校正为 #B48A1F，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[3].children[0].palette.other",
+      "message": "light：#9AA0AA 已校正为 #8C919B，对比度至少 3:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[3].children[0].palette.other",
+      "message": "dark：#6B707A 已校正为 #6E737C，对比度至少 3:1"
+    },
+    {
+      "path": "view.accent",
+      "message": "dark：#4B67B4 已校正为 #889BCD，对比度至少 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[2].children[0].children[1].palette.other",
+      "message": "light：#9AA0AA 已校正为 #888D96，对比度至少 3:1"
+    },
+    {
+      "path": "view.children[0].items[2].children[0].children[1].palette.other",
+      "message": "dark：#6B707A 已校正为 #787D86，对比度至少 3:1"
+    }
+  ]
+}

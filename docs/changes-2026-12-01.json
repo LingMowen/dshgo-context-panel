@@ -1,0 +1,244 @@
+{
+  "scope": "Selected source, regression tests, documentation, and reproducible browser/native preview inputs; image outputs referenced by verification report",
+  "baseline": ".work/round-20261201/baseline",
+  "evidenceDirectory": "preview/native-round-20261201-1796102785850",
+  "nativePreview": {
+    "jobs": 9,
+    "images": 18,
+    "fatalDiagnostics": 0,
+    "maxScrollExtent": 0
+  },
+  "generatedAt": "2026-12-01T05:35:02.062Z",
+  "counts": {
+    "added": 16,
+    "modified": 10,
+    "unchanged": 2
+  },
+  "checkedMarkdownLinks": 22,
+  "entries": [
+    {
+      "file": "HANDOFF.md",
+      "status": "modified",
+      "beforeSha256": "f938aece33d18b99fd65af22e64c7154d0d2a9421874d13702219c1da1aa4228",
+      "afterSha256": "9df3a97d724b40b1f24e0bc7e641ffd5f1a5e4f50f76441acc191b29601fbee8",
+      "beforeBytes": 19241,
+      "afterBytes": 9210
+    },
+    {
+      "file": "README.md",
+      "status": "modified",
+      "beforeSha256": "862ff5feb12c8e8ac42169fa2e98f815aebd4e079eb7f559ad7de72976b280ec",
+      "afterSha256": "42e1d27cf815e934e724dbe4aa80e165ac6b874b9cb326769c12e08c665bdd0d",
+      "beforeBytes": 6995,
+      "afterBytes": 6928
+    },
+    {
+      "file": "README.en.md",
+      "status": "modified",
+      "beforeSha256": "bcaa10d070bd4f99213161f6334c948e9444e2ea93654058d730deb751aef0b5",
+      "afterSha256": "bdcac8ad6be4f54938989f2d6d757b53c5519055209df72407ef1d65fc47d523",
+      "beforeBytes": 7133,
+      "afterBytes": 7587
+    },
+    {
+      "file": "cordis.patch.yml",
+      "status": "unchanged",
+      "beforeSha256": "806a89fe0d5b067d300f9b0b3da24db84f010cbb846c52ca3852d12def8ae4e4",
+      "afterSha256": "806a89fe0d5b067d300f9b0b3da24db84f010cbb846c52ca3852d12def8ae4e4",
+      "beforeBytes": 235,
+      "afterBytes": 235
+    },
+    {
+      "file": "package.json",
+      "status": "unchanged",
+      "beforeSha256": "67c637e39e394300faf83f423595f2c49a5a90afcf18faf560f005ee2f526758",
+      "afterSha256": "67c637e39e394300faf83f423595f2c49a5a90afcf18faf560f005ee2f526758",
+      "beforeBytes": 1377,
+      "afterBytes": 1377
+    },
+    {
+      "file": "docs/superpowers/plans/2026-12-01-maintainable-round.md",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "b67d9d1f1816d16568ac45dcee463f3a61a72c09b633f20fab2565db4be398dc",
+      "beforeBytes": null,
+      "afterBytes": 3290
+    },
+    {
+      "file": "docs/verification-2026-12-01.md",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "8ec81cf928998660cb42ff7f6c9802f938011b84e02f0f56e85065a1ef117b62",
+      "beforeBytes": null,
+      "afterBytes": 7414
+    },
+    {
+      "file": "lib/archive-lock.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "24f5a0e58f0ea0c3ce0a51773908742e7578cfc4574188afc2f07fc0e8e540fe",
+      "beforeBytes": null,
+      "afterBytes": 1942
+    },
+    {
+      "file": "lib/archive.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "3d382fe8d290945bfa2a44667f6c5d64c145b9277a198f5419ab3b18140a4a75",
+      "beforeBytes": null,
+      "afterBytes": 5342
+    },
+    {
+      "file": "lib/collect.js",
+      "status": "modified",
+      "beforeSha256": "61b780a7bd47c6bd01d4c08e22708174c1db677b7045f07b5c3ba0f4848babda",
+      "afterSha256": "be050e59aace4f43981d74fafdd41f25eb96701f920e22485528bef512e98463",
+      "beforeBytes": 17651,
+      "afterBytes": 20134
+    },
+    {
+      "file": "lib/config.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "e45ec7ca7c8ef741801d71ca1e7926af3795a1d656482d19a1e091363257604e",
+      "beforeBytes": null,
+      "afterBytes": 1693
+    },
+    {
+      "file": "lib/index.js",
+      "status": "modified",
+      "beforeSha256": "61953bc288b8766470ee6dfae5beee23c933ab8bcbc1688d55c4389c09aeb584",
+      "afterSha256": "6ef39048195655e9d0b398fd723e6dad244571969890eaff4aac8512369421df",
+      "beforeBytes": 5277,
+      "afterBytes": 4626
+    },
+    {
+      "file": "lib/prompts.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "1d742384f9f0488d52fa2015809a5fb10cb7bae5ef51f04a44c239b3d2018486",
+      "beforeBytes": null,
+      "afterBytes": 610
+    },
+    {
+      "file": "lib/view.js",
+      "status": "modified",
+      "beforeSha256": "44690b1b6f4e0d65bd4828f5e0ede14e7ff7d40593397e1a07ab7dac9bb35897",
+      "afterSha256": "4eba5c27330f01efce4d119f15b4b3fa6856379f9078cc59a30f78d2574ab9f8",
+      "beforeBytes": 39668,
+      "afterBytes": 41479
+    },
+    {
+      "file": "lib/web-panel.js",
+      "status": "modified",
+      "beforeSha256": "2f59953d17038d426cd11a124a086f18809d810648a1fa768c3209cd12b27fda",
+      "afterSha256": "71917e27130c4d1d58c821f1e7dedbab4f52fd8759d0554300ed6525ada02b5f",
+      "beforeBytes": 3635,
+      "afterBytes": 2325
+    },
+    {
+      "file": "preview/README.md",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "1450b82ff66d83deb8f35a3dcb69f759754c0e17e3b7d711cb6dcd942588c7f1",
+      "beforeBytes": null,
+      "afterBytes": 2385
+    },
+    {
+      "file": "preview/export.mjs",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "b03ad11e70e3a30b63b3f7c3398c5246843eab40a56411121a2a9d31dd807a4c",
+      "beforeBytes": null,
+      "afterBytes": 6121
+    },
+    {
+      "file": "preview/browser-verify.mjs",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "b0bea4d0d264ddf6c9a9eb939ad8f6086aa4f1a9d49fdf8b331c99e96bb94462",
+      "beforeBytes": null,
+      "afterBytes": 6605
+    },
+    {
+      "file": "preview/native-verify.mjs",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "07ea8d21c94123807df71d9f34a1cbee487b59cc36c90969648acb5a8180ea8f",
+      "beforeBytes": null,
+      "afterBytes": 5946
+    },
+    {
+      "file": "test/archive.test.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "ab13136e0ff287b8862c6df53caf23dafa5f3a78a80f4075cbce096b5f1bb72e",
+      "beforeBytes": null,
+      "afterBytes": 6557
+    },
+    {
+      "file": "test/context.test.js",
+      "status": "modified",
+      "beforeSha256": "21264413ea5ffd23a1c8c463133285323ca82fb47433ee247b769d7c73c672ad",
+      "afterSha256": "d93de77bd40c1c488edf2e2bb6cea7ed483073d99a5817b3e0626051b3087a43",
+      "beforeBytes": 26356,
+      "afterBytes": 26711
+    },
+    {
+      "file": "test/display.test.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "27b9284ff7d31a666ad4135389e04ad0055f36bfc2e651b0c09e40b98d23ec22",
+      "beforeBytes": null,
+      "afterBytes": 1847
+    },
+    {
+      "file": "test/limits.test.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "66336cb0ee21e40f86f105e8d7d4879c548b26ab09230d0991f3f4299994aa21",
+      "beforeBytes": null,
+      "afterBytes": 1636
+    },
+    {
+      "file": "test/model.test.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "b7cf2ae43a0d49d6194cd46cdb0d7468877b7c62309e8c9f949e693fc78a6dda",
+      "beforeBytes": null,
+      "afterBytes": 926
+    },
+    {
+      "file": "test/native-layout.test.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "0cc4068cd798abd2c67b3531d844e87aa7aec0ec321c149852e48d8ea5715498",
+      "beforeBytes": null,
+      "afterBytes": 1976
+    },
+    {
+      "file": "test/regressions.test.js",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "2729957f5e7420d13e8d91e92e0528d9a80596b01add2b1a2f1d9ad53ac45425",
+      "beforeBytes": null,
+      "afterBytes": 6089
+    },
+    {
+      "file": "test/web.test.js",
+      "status": "modified",
+      "beforeSha256": "4890187c0244e6b507729dcfb76e17a18ca8ca8177cd54b2aa51c247d1a0f8a3",
+      "afterSha256": "750c07a98302976e8a457cb528c2c9b2d4427bde9cdd24d02520e7ac9fb361d9",
+      "beforeBytes": 7608,
+      "afterBytes": 7678
+    },
+    {
+      "file": "web/client.js",
+      "status": "modified",
+      "beforeSha256": "a4dbc4e09a29c78196b802ed7539eba230153a9f8dc3fba7b2d76789e0d19e7d",
+      "afterSha256": "9c3a4e7722ccc5ae06fad04e248241ead8f85103cd2371d9d4a3071877c03d12",
+      "beforeBytes": 26709,
+      "afterBytes": 28727
+    }
+  ]
+}
