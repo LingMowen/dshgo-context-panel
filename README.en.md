@@ -51,8 +51,22 @@ The native entry appears in chat details and All features. The Web entry is the 
 | `archiveEnabled` | `false` | must be explicitly `true` to write files |
 | `archivePath` | `''` | required absolute path when archive is enabled; no default location |
 | `promptPrefix` / `promptSuffix` | `''` | blank values register nothing; nonblank values stay literal |
+| `pricingPeak` | `'auto'` | `'auto'`, `'peak'` or `'offpeak'`; auto picks the rate from each call's timestamp |
+| `pricingCurrency` | `'USD'` | three-letter currency code; the shipped table is quoted in USD per 1M tokens |
+| `pricingModels` | `{}` | price overrides `{ '<model prefix>': { cacheHit, cacheMiss, output } }`, each a number or `[offPeak, peak]` |
 
 Native sorting and granularity are session-scoped. Web query choices are request-scoped and cannot mutate native defaults or leak between chats.
+
+### Usage cost estimate
+
+With the local archive enabled, **More → Fleet** groups observed calls by model and estimates cost: a 7-day total, four or five per-model rows, and the price source.
+
+- The shipped table covers 10 vendors (DeepSeek, OpenAI, Anthropic, Google, Qwen/Alibaba, Mistral, Moonshot, MiniMax, xAI, Zhipu) with 167 rows, quoted in USD per 1M tokens.
+- DeepSeek uses its published peak/off-peak pair: UTC 01:00–04:00 and 06:00–10:00 on weekdays are peak, every other hour is off-peak (half price). Other vendors have a single rate.
+- Cached input is charged at `cacheHit`, the rest of the input at `cacheMiss`, and output separately; cached tokens above the input total are capped at the input.
+- Models outside the table show as unpriced instead of being guessed; older records without a model id fall into an “Unknown model” row.
+- The archive gains only a model id (clipped to 64 code points) plus numeric usage — never prompts, tool arguments or message text.
+- Numbers are estimates, not a bill. The provider's invoice wins.
 
 ### Archive concurrency and recovery
 
@@ -64,6 +78,7 @@ The archive uses an absolute path, an 8 MiB read bound, temporary-file + `rename
 - Missing `contextBreakdown` buckets remain unknown; a computable pressure difference is shown separately as unclassified rather than falsely labelled free space.
 - File ranking keeps only recognized path summaries and line counts; displayed text is clipped by `maxCommandChars`.
 - Archive summaries are explicitly “observed calls”, not a full historical ledger; cache totals include only cache fields actually supplied by the source.
+- The archive also keeps a model id (clipped to 64 code points) so costs can be grouped by model; it is an identifier, never message content.
 
 ## Layout
 

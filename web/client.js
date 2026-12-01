@@ -633,6 +633,10 @@
           h('p', { style: S.itemSub }, text(en ? fleet.caption && fleet.caption.en : fleet.caption && fleet.caption.zh)),
           h('p', { style: S.itemSub }, text(en ? fleet.archiveStatusEn : fleet.archiveStatusZh)),
           h('p', { style: S.itemSub }, text(en ? fleet.insightsEn : fleet.insightsZh)),
+          h('p', { style: S.itemSub }, h('strong', null, t('计费估算', 'Cost estimate'))),
+          h('p', { style: S.itemSub }, text(en ? fleet.costTotalEn : fleet.costTotalZh)),
+          h(Items, { items: (en ? fleet.costItemsEn : fleet.costItemsZh) || [] }),
+          h('p', { style: S.itemSub }, text(en ? fleet.costNoteEn : fleet.costNoteZh)),
         )
       }
     },

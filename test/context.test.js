@@ -275,7 +275,7 @@ test('view: the events and fleet pages both list, newest first', async () => {
   assert.deepEqual(events.map((n) => n.type), ['keyValue', 'list', 'text', 'text'])
   assert.deepEqual(events[1].items, { $: 'data.tabs.events.itemsZh' })
   const fleet = page(view, 6)
-  assert.deepEqual(fleet.map((n) => n.type), ['keyValue', 'list', 'text', 'text', 'text', 'text'])
+  assert.deepEqual(fleet.map((n) => n.type), ['keyValue', 'list', 'text', 'text', 'text', 'text', 'text', 'list', 'text'])
   assert.deepEqual(fleet[1].items, { $: 'data.tabs.fleet.itemsZh' })
 })
 

@@ -51,8 +51,22 @@ dsh --profile web --port 6993 --no-open
 | `archiveEnabled` | `false` | 必须显式为 `true` 才落盘 |
 | `archivePath` | `''` | 归档启用时必须是绝对路径；没有默认落点 |
 | `promptPrefix` / `promptSuffix` | `''` | 空白不注册；非空按字面量注入 |
+| `pricingPeak` | `'auto'` | `'auto'` / `'peak'` / `'offpeak'`；按调用时刻自动区分峰谷，或固定一档 |
+| `pricingCurrency` | `'USD'` | 三位货币代码；内置价目本身以 USD / 1M tokens 计 |
+| `pricingModels` | `{}` | 价目覆盖：`{ '<模型前缀>': { cacheHit, cacheMiss, output } }`，字段为数字或 `[谷时, 峰时]` |
 
 原生排序和粒度偏好按 session 隔离；Web 查询参数是请求级的，不会改写原生偏好，也不会泄漏到其他会话。
+
+### 用量计费估算
+
+开启本地归档后，「更多 → 编队」会按模型汇总并估算费用：7 天总额、按模型四至五行明细，以及价目来源说明。
+
+- 内置价目覆盖 10 家厂商（DeepSeek、OpenAI、Anthropic、Google、Qwen/Alibaba、Mistral、Moonshot、MiniMax、xAI、Zhipu），共 167 条，单位是 USD / 1M tokens。
+- DeepSeek 使用官方峰谷两档价：峰时为 UTC 01:00–04:00 与 06:00–10:00 的工作日，其余时段为谷时（半价）。其他厂商只有一档价。
+- 缓存命中部分按 `cacheHit` 计价，其余输入按 `cacheMiss`，输出单独计价；缓存 token 多于输入时按输入封顶。
+- 未收录模型标为「未计价」，不会猜价；没有模型标识的旧记录归入「未知模型」一行。
+- 归档只多存一个模型标识（截断 64 码点）与数值用量，不含提示词、工具参数或对话正文。
+- 结果是估算，不是账单；实际扣费以服务商账单为准。
 
 ### 归档并发恢复
 
@@ -64,6 +78,7 @@ dsh --profile web --port 6993 --no-open
 - `contextBreakdown` 缺失桶显示未知；可计算的压力差额单列为「未分类」，不能误报成空闲。
 - 文件排行只保留识别到的路径摘要和行数；显示文案按 `maxCommandChars` 裁剪。
 - 归档洞察写明「观察到的调用」，不是全历史账本；缓存值仅统计数据中实际提供的 cache 字段。
+- 归档额外保留模型标识（截断 64 码点）用于按模型计价；它是标识，不是对话内容。
 
 ## 目录与职责
 
