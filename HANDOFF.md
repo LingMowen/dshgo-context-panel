@@ -28,6 +28,7 @@
 | --- | --- |
 | `lib/config.js` | 冻结默认值、有限整数边界、Unicode 裁剪、有界偏好映射 |
 | `lib/collect.js` | 服务适配、usage 样本结算/去重、趋势、工具/文件/事件、会话压缩状态 |
+| `lib/session-events.js` | 会话事件源：`sessionPersistence` 冷读 + `session/event` 增量、按 `seq` 去重、按 `maxNodes×8` 与 `maxSessions` 设界；保留 `snapshotEvents()` 兜底 |
 | `lib/index.js` | 单次有界事件快照，panel/strip 注册、刷新、偏好、归档与提示词接线 |
 | `lib/view.js` | 公共 `contextData()`、v2/v1 声明、strip 与摘要 |
 | `lib/prompts.js` | 可选字面量 `systemPrompt.section`，采用宿主部署前后缀顺序 |

@@ -501,6 +501,7 @@
           var notice = pick(data, 'notice') || {}
           var model = pick(data, 'model') || {}
           var breakdown = pick(data, 'breakdown') || {}
+          var activity = pick(data, 'tabs.activity') || {}
           var cats = en ? breakdown.categoriesEn || [] : breakdown.categoriesZh || []
           var values = breakdown.values || []
           return [
@@ -534,6 +535,16 @@
             ),
             h(Card, { key: 'model', title: t('模型与窗口', 'Model and window') },
               h(Items, { items: (en ? model.rowsEn : model.rowsZh) || [] }),
+            ),
+            h(Card, { key: 'activity', title: t('事件统计', 'Activity') },
+              ((en ? activity.rowsEn : activity.rowsZh) || []).map(function (row) {
+                return h('div', { key: String(row[0]), style: S.rowLine }, h('span', null, text(row[0])), h('span', { style: S.itemSub }, text(row[1])))
+              }),
+              h('p', { style: S.itemSub }, text(en ? activity.timingEn : activity.timingZh)),
+            ),
+            h(Card, { key: 'commands', title: t('命令排行', 'Commands') },
+              h(Items, { items: (en ? activity.commandsEn : activity.commandsZh) || [] }),
+              h('p', { style: S.itemSub }, text(en ? pick(activity, 'note.en') : pick(activity, 'note.zh'))),
             ),
           ]
         }
@@ -635,6 +646,7 @@
           h('p', { style: S.itemSub }, text(en ? fleet.insightsEn : fleet.insightsZh)),
           h('p', { style: S.itemSub }, h('strong', null, t('计费估算', 'Cost estimate'))),
           h('p', { style: S.itemSub }, text(en ? fleet.costTotalEn : fleet.costTotalZh)),
+          h('p', { style: S.itemSub }, text(en ? fleet.costRateEn : fleet.costRateZh)),
           h(Items, { items: (en ? fleet.costItemsEn : fleet.costItemsZh) || [] }),
           h('p', { style: S.itemSub }, text(en ? fleet.costNoteEn : fleet.costNoteZh)),
         )

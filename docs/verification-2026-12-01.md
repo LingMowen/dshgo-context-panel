@@ -2,7 +2,7 @@
 
 ## 结论与边界
 
-插件侧一轮实现、回归、独立审阅整改和文档收尾已完成。上一轮测试 **72/72**；紧凑原生布局改版后为 **75/75**；加入内置价目与按模型计费后为 **87/87**，SDK 加载与客户端语法均 exit 0，实际 Web 客户端的 fixture 浏览器检查 **28/28**、页面错误 0。实体手机与实时宿主 Web 外观没有验证；本报告不把 fixture、SDK 或历史隔离引擎证据等同于真机通过。
+插件侧一轮实现、回归、独立审阅整改和文档收尾已完成。上一轮测试 **72/72**；紧凑原生布局改版后为 **75/75**；加入内置价目与按模型计费后为 **87/87**；接入真实事件源、事件统计与命令排行后为 **101/101**。SDK 加载与客户端语法均 exit 0，实际 Web 客户端的 fixture 浏览器检查 **28/28**、页面错误 0。实体手机与实时宿主 Web 外观没有验证；本报告不把 fixture、SDK 或历史隔离引擎证据等同于真机通过。
 
 本轮没有修改只读宿主 dsh-Go、当前用户 profile 或用户会话，没有发布或安装到当前 profile，没有新增运行时依赖。目录没有 Git 仓库，使用基线副本和 [SHA-256 变更清单](changes-2026-12-01.json) 保留审阅入口。
 
@@ -35,6 +35,16 @@
 - 未知模型显示「未计价」，`priced: false`、`vendor: null`；旧版无模型字段的归档记录归入「未知模型」，不猜测。
 
 `test/pricing.test.js` 6 项（峰谷边界、最长前缀匹配、厂商覆盖、缓存抵扣与峰时价格、未知模型、配置覆盖）与 `test/cost.test.js` 6 项（谷价落盘、峰时翻倍、未收录、旧文件兼容、覆盖输出价、模型名截断）全部通过；计算示例：`deepseek-v4-pro` 输入 150（缓存 50）+ 输出 10 在谷时为 0.0000869 USD，峰时翻倍。
+
+## 真实事件源与统计（0.1.3）
+
+此前所有页签的数据都依赖 `session.snapshotEvents()`，而该方法只存在于测试替身：宿主 SDK 类型与真实会话记录里都没有它，因此在真实宿主下事件、工具、文件、压缩会为空。此轮改为真实通道：
+
+- 新模块 `lib/session-events.js`：`sessionPersistence.open(id,'read')` → `read(0)` → `close()` 冷读一次历史，之后由 `session/event` 增量追加；按 `seq` 去重合并；冷读期间到达的实时事件不丢；按 `maxNodes × 8`（下限 200、上限 20000）与 `maxSessions`（上限 32）设界并 LRU 淘汰；保留 `snapshotEvents()` 作为测试/旧桥兜底。
+- 真实事件形状来自只读解码一份 73 MB 会话记录（46365 帧 / 81266 事件），只统计字段名，未输出任何正文：`step/start`、`assistant/message`（含 `usage` 与 `stream[].time`）、`tool/call`（`callId`/`name`/JSON `arguments`）、`tool/result`（`message.toolCallId`、`meta.opsShell.exitCode`）、`request/header`（153 个工具定义，**没有任何 token 字段**）、`request/context`、`compaction/summary`（`shadowedTokenCount`）。
+- 由此新增可精确计算并已在界面呈现的指标：全会话轮次/步骤/请求/工具调用/命令/压缩次数与压缩遮蔽 token；首 token 平均耗时、生成时长、工具总耗时；命令排行与退出码。
+- 新增 `test/session-events.test.js` 6 项与 `test/real-events.test.js` 8 项，全部通过；全量 **101/101**，`node --check` 干净，fixture 浏览器检查仍 **28/28**、页面错误 0。
+- 仍然只能近似或无法对齐的部分：`system`/`tools` 没有 token 明细，占用环继续使用引擎给出的整体分区值，不按字符数反推；实体设备、真实宿主 Web 外观、真实点击仍未验证。
 
 ## 最终执行结果
 

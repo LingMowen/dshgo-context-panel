@@ -5,6 +5,7 @@ import { createTestHost } from '../../DSH-Go/sdk/plugin-kit/lib/testing.js'
 import { V1_COMPONENTS } from '../../DSH-Go/sdk/plugin-kit/lib/view.js'
 import { COMPACTION_HISTORY, compact, level, percent, ratio, requestInfo } from '../lib/collect.js'
 import { apply } from '../lib/index.js'
+import { modelRates } from '../lib/pricing.js'
 import { contextData, contextView, stripData, summaryText } from '../lib/view.js'
 
 const dir = fileURLToPath(new URL('..', import.meta.url))
@@ -176,7 +177,7 @@ test('view: the notice is one callout bound to the advice line', async () => {
 test('view: breakdown is a donut plus four keyValue rows behind a collapsible', async () => {
   const { h } = fullHost()
   const { view } = await h.view('context', { sessionId: 's1' })
-  const section = page(view, 0)[3]
+  const section = page(view, 0)[4]
   assert.equal(section.type, 'collapsible')
   assert.equal(section.expanded, false)
   const [donut, table] = section.children
@@ -230,7 +231,8 @@ test('view: the compaction page carries the state, the history and the advice', 
 test('view: the model section is one list of three rows', async () => {
   const { h } = fullHost()
   const { view } = await h.view('context', { sessionId: 's1' })
-  const list = page(view, 0)[4].children[0]
+  // Overview folds in order: breakdown, activity, commands, model details.
+  const list = page(view, 0)[7].children[0]
   assert.equal(list.type, 'list')
   assert.deepEqual(list.items, { $: 'data.model.rowsZh' })
 })
@@ -275,7 +277,7 @@ test('view: the events and fleet pages both list, newest first', async () => {
   assert.deepEqual(events.map((n) => n.type), ['keyValue', 'list', 'text', 'text'])
   assert.deepEqual(events[1].items, { $: 'data.tabs.events.itemsZh' })
   const fleet = page(view, 6)
-  assert.deepEqual(fleet.map((n) => n.type), ['keyValue', 'list', 'text', 'text', 'text', 'text', 'text', 'list', 'text'])
+  assert.deepEqual(fleet.map((n) => n.type), ['keyValue', 'list', 'text', 'text', 'text', 'text', 'text', 'text', 'list', 'text'])
   assert.deepEqual(fleet[1].items, { $: 'data.tabs.fleet.itemsZh' })
 })
 
@@ -349,9 +351,14 @@ test('data: the model row shows what the session would actually send', async () 
   const { s1, h } = fullHost()
   assert.deepEqual(requestInfo(s1), { name: 'DSH-chat', window: 1_000_000, requestLimit: 64_000, requestLimitKind: 'output', provider: 'deepseek' })
   const { view } = await h.view('context', { sessionId: 's1' })
-  assert.deepEqual(page(view, 0)[4].children[0].items, { $: 'data.model.rowsZh' })
+  assert.deepEqual(page(view, 0)[7].children[0].items, { $: 'data.model.rowsZh' })
   const feed = h.subscribe('context', { sessionId: 's1' })
-  assert.deepEqual(feed.data.model.rowsZh.map((r) => r.trailing), ['DSH-chat', '1M tokens', '64k tokens'])
+  assert.deepEqual(feed.data.model.rowsZh.map((r) => r.trailing), ['DSH-chat', '1M tokens', '64k tokens', '每 1M'])
+  assert.equal(feed.data.model.rateZh, '未收录价目，可配 pricingModels')
+  const priced = modelRates('deepseek-v4-pro', { at: Date.UTC(2026, 11, 1, 23), peakMode: 'offpeak' })
+  assert.equal(priced.priced, true)
+  assert.equal(priced.rates.cacheMiss, 0.66)
+  assert.equal(priced.vendor, 'DeepSeek')
   feed.stop()
 })
 
