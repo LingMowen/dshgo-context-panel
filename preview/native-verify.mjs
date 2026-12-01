@@ -29,7 +29,33 @@ const data = contextData({
   events: [{ seq: 1286, type: 'assistant/message', turn: 12, time: Date.now() }, { seq: 1285, type: 'compaction/end', turn: 11, time: Date.now() - 60000 }],
   compaction: { active: false, turn: 11, tokens: 118000, at: Date.now() - 60000, count: 2, error: null, history: [{ kind: 'prune', turn: 11, tokens: 88000, at: Date.now() - 60000 }, { kind: 'summary', turn: 5, tokens: 30000, at: Date.now() - 120000 }] },
   fleet: [{ id: 'a1b2c3d4-0001', tokens: 632000, fraction: .632, current: true }, { id: 'e5f60718-0002', tokens: 214000, fraction: .214 }, { id: '29a0b1c2-0003', tokens: null, fraction: null }],
-  insights: { enabled: true, records: 24, limit: 5000, error: null, seven: { calls: 8, partial: 1, input: 120000, output: 8000, cacheRead: 40000 }, thirty: { calls: 24, partial: 2, input: 360000, output: 24000, cacheRead: 120000 } },
+  insights: {
+    enabled: true,
+    records: 24,
+    limit: 5000,
+    error: null,
+    seven: { calls: 8, partial: 1, input: 120000, output: 8000, cacheRead: 40000 },
+    thirty: { calls: 24, partial: 2, input: 360000, output: 24000, cacheRead: 120000 },
+    cost: {
+      currency: 'USD',
+      peak: 'auto',
+      table: 167,
+      source: { official: 3, aggregate: 164, checkedAt: '2026-12-01', unit: 'per 1M tokens' },
+      seven: { total: 0.00187, priced: 7, unpriced: 1 },
+      thirty: {
+        total: 0.00612,
+        priced: 21,
+        unpriced: 3,
+        models: [
+          { model: 'deepseek-v4-pro', calls: 9, input: 980000, output: 62000, cost: 0.001185, priced: true },
+          { model: 'claude-haiku-4-5-20251001', calls: 5, input: 240000, output: 12000, cost: 0.0012, priced: true },
+          { model: 'qwen-max-latest', calls: 4, input: 180000, output: 9000, cost: 0.00086, priced: true },
+          { model: 'gpt-5-mini', calls: 3, input: 120000, output: 5000, cost: 0.00052, priced: true },
+          { model: 'my-fleet-model', calls: 2, input: 30000, output: 2000, cost: null, priced: false },
+        ],
+      },
+    },
+  },
 })
 const dataFile = path.join(inputDir, 'data.json')
 await fs.writeFile(dataFile, JSON.stringify(data))

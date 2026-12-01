@@ -55,9 +55,9 @@
 
 最新浏览器产物：
 
-- [机器可读结果](../preview/round-20261201-1796100706212/web-verification.json)
-- [320px 中文趋势](../preview/round-20261201-1796100706212/320-zh-light-1.png)
-- [390px 英文编队与归档](../preview/round-20261201-1796100706212/390-en-dark-6.png)
+- [机器可读结果](../preview/round-20261201-1796108917277/web-verification.json)
+- [320px 中文趋势](../preview/round-20261201-1796108917277/320-zh-light-1.png)
+- [390px 英文编队、归档与按模型计费](../preview/round-20261201-1796108917277/390-en-dark-6.png)
 
 复跑浏览器：
 

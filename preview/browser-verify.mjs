@@ -20,7 +20,33 @@ function data(url) {
     tools: [{ name: 'read', count: 34 }], files: [{ path: '/workspace/' + 'long-path/'.repeat(20) + 'code.js', count: 12, lines: 30, latest: 10 }],
     events: [{ seq: 13, type: 'assistant/message', turn: 4 }], fleet: sessions.map(s => ({ id: s.id, tokens: 632000, fraction: .632 })),
     ui: { granularity: url.searchParams.get('granularity') || 'turn', trendMode: url.searchParams.get('trendMode') || 'total', toolSort: 'count', fileSort: 'count' },
-    insights: { enabled: true, records: 24, limit: 5000, error: null, seven: { calls: 8, partial: 1, input: 120000, output: 8000, cacheRead: 40000 }, thirty: { calls: 24, partial: 2, input: 360000, output: 24000, cacheRead: 120000 } },
+    insights: {
+      enabled: true,
+      records: 24,
+      limit: 5000,
+      error: null,
+      seven: { calls: 8, partial: 1, input: 120000, output: 8000, cacheRead: 40000 },
+      thirty: { calls: 24, partial: 2, input: 360000, output: 24000, cacheRead: 120000 },
+      cost: {
+        currency: 'USD',
+        peak: 'auto',
+        table: 167,
+        source: { official: 3, aggregate: 164, checkedAt: '2026-12-01', unit: 'per 1M tokens' },
+        seven: { total: 0.00187, priced: 7, unpriced: 1 },
+        thirty: {
+          total: 0.00612,
+          priced: 21,
+          unpriced: 3,
+          models: [
+            { model: 'deepseek-v4-pro', calls: 9, input: 980000, output: 62000, cost: 0.001185, priced: true },
+            { model: 'claude-haiku-4-5-20251001', calls: 5, input: 240000, output: 12000, cost: 0.0012, priced: true },
+            { model: 'qwen-max-latest', calls: 4, input: 180000, output: 9000, cost: 0.00086, priced: true },
+            { model: 'gpt-5-mini', calls: 3, input: 120000, output: 5000, cost: 0.00052, priced: true },
+            { model: 'my-fleet-model', calls: 2, input: 30000, output: 2000, cost: null, priced: false },
+          ],
+        },
+      },
+    },
   });
 }
 const browser = await chromium.launch({ channel: 'msedge', headless: false });
