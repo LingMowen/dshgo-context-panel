@@ -67,12 +67,12 @@ node "$env:USERPROFILE/.agents/skills/playwright/run.js" ./preview/browser-verif
 
 脚本是 Playwright skill runner 输入，需已安装 Playwright/Edge，并可下载测试用 React 18.3.1 UMD。默认输出带时间戳的新目录，旧截图保留。
 
-原生截图对照（390px 概览 / 趋势 / 更多；“更多”预览时临时展开编队组）：
+原生截图对照（390px 概览 / 趋势 / 更多；“更多”预览时临时展开编队组，编队页含按模型计费卡）：
 
-- [浅色总览图](../preview/native-round-20261201-1796102785850/native-overview-trend-fleet-light.png)
-- [深色总览图](../preview/native-round-20261201-1796102785850/native-overview-trend-fleet-dark.png)
-- [320px、1.3 倍字号趋势（浅色）](../preview/native-round-20261201-1796102785850/trend-zh-320-scale13-light.png)
-- [完整机器诊断（9 组 / 18 主题图）](../preview/native-round-20261201-1796102785850/native-verification.json)
+- [浅色总览图](../preview/native-round-20261201-1796124221860/native-overview-trend-fleet-light.png)
+- [深色总览图](../preview/native-round-20261201-1796124221860/native-overview-trend-fleet-dark.png)
+- [320px、1.3 倍字号趋势（浅色）](../preview/native-round-20261201-1796124221860/trend-zh-320-scale13-light.png)
+- [完整机器诊断（9 组 / 18 主题图）](../preview/native-round-20261201-1796124221860/native-verification.json)
 
 复跑原生 Flutter PluginView 截图：
 
