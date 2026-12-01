@@ -2,6 +2,20 @@
 
 A standalone DSH plugin that shows context occupancy, breakdown, trends, tool/file activity, events, compaction history, and the live session fleet in both dsh-Go's native UI and DSH Web. Both routes share `lib/collect.js` and `contextData()`; the read-only `dsh-Go` reference repository is not modified.
 
+## Screenshots
+
+Overview highlights context occupancy and remaining capacity; Trend shows model-call usage; More groups tools, files, events, compaction, and the session fleet.
+
+### Light theme
+
+![Go native light theme: Overview, Trend, and Fleet](https://raw.githubusercontent.com/LingMowen/dshgo-context-panel/26042c4bc65761c46356415844a92aa3dc8eeaba/preview/native-round-20261201-1796102785850/native-overview-trend-fleet-light.png)
+
+### Dark theme
+
+![Go native dark theme: Overview, Trend, and Fleet](https://raw.githubusercontent.com/LingMowen/dshgo-context-panel/26042c4bc65761c46356415844a92aa3dc8eeaba/preview/native-round-20261201-1796102785850/native-overview-trend-fleet-dark.png)
+
+These screenshots use fixture data rendered offline by the actual Flutter `PluginView`, showing the current compact native layout. Physical-device and connected-host interactions remain unverified.
+
 ## Features
 
 - Composer strip: a compact status line such as `Context 63% · 632k/1M`, clipped to 24 Unicode code points.

@@ -1,6 +1,6 @@
 {
   "name": "dshgo-context-panel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native context monitor for DSH Go: usage trends, tools, files, compaction and bounded local insights.",
   "homepage": "https://github.com/LingMowen/dshgo-context-panel",
   "repository": {

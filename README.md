@@ -2,6 +2,20 @@
 
 独立的 DSH 插件：在 dsh-Go 原生界面和 DSH Web 中展示当前会话的上下文占用、分区、趋势、工具/文件活动、事件、压缩历史和多会话编队。两条界面路线共用 `lib/collect.js` 与 `contextData()`，不修改只读参考仓库 `dsh-Go`。
 
+## 界面截图
+
+概览突出上下文占用与剩余容量；趋势展示调用用量；「更多」收纳工具、文件、事件、压缩和多会话编队。
+
+### 浅色主题
+
+![Go 原生浅色界面：概览、趋势与编队](https://raw.githubusercontent.com/LingMowen/dshgo-context-panel/26042c4bc65761c46356415844a92aa3dc8eeaba/preview/native-round-20261201-1796102785850/native-overview-trend-fleet-light.png)
+
+### 深色主题
+
+![Go 原生深色界面：概览、趋势与编队](https://raw.githubusercontent.com/LingMowen/dshgo-context-panel/26042c4bc65761c46356415844a92aa3dc8eeaba/preview/native-round-20261201-1796102785850/native-overview-trend-fleet-dark.png)
+
+截图由实际 Flutter `PluginView` 使用示例数据离线渲染，展示当前紧凑原生布局；实体手机与连接宿主的交互仍待验证。
+
 ## 能力
 
 - composer strip：短状态条，例如 `上下文 63% · 632k/1M`，最多 24 个 Unicode 码点。
