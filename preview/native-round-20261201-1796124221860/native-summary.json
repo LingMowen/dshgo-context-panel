@@ -1,0 +1,17 @@
+{
+  "dir": "native-round-20261201-1796124221860",
+  "jobs": 9,
+  "screenshots": 18,
+  "fatalCount": 0,
+  "maxScroll": 0,
+  "scrolling": [],
+  "issueCounts": {
+    "overview": 84,
+    "trend": 84,
+    "tools": 42,
+    "files": 42,
+    "events": 42,
+    "compaction": 42,
+    "fleet": 42
+  }
+}

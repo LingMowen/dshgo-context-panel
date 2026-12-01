@@ -1,0 +1,100 @@
+{
+  "renderer": "App PluginView",
+  "theme": "dark",
+  "locale": "en",
+  "budget": "panel",
+  "width": 390.0,
+  "height": 1600.0,
+  "textScale": 1.0,
+  "remainingScrollExtent": 0.0,
+  "viewportOnly": true,
+  "hostConnected": false,
+  "assetResolverInstalled": false,
+  "fatal": false,
+  "issues": [
+    {
+      "path": "view.accent",
+      "message": "dark: #4B67B4 adjusted to #7B8FC8, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.accent",
+      "message": "dark: #4B67B4 adjusted to #899BCE, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[0].children[0].style.color",
+      "message": "light: #AA7900 adjusted to #8C6300, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[0].children[0].style.color",
+      "message": "dark: #AA7900 adjusted to #BD9738, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[0].children[1].style.color",
+      "message": "light: #AA7900 adjusted to #8C6300, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[0].children[1].style.color",
+      "message": "dark: #AA7900 adjusted to #BD9738, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[1].style.color",
+      "message": "light: #AA7900 adjusted to #8C6300, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[1].style.color",
+      "message": "dark: #AA7900 adjusted to #BD9738, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[1].palette[1]",
+      "message": "light: #DC6530 adjusted to #DA6430, contrast at least 3:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[1].palette[3]",
+      "message": "light: #B88000 adjusted to #B47D00, contrast at least 3:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[1].palette.other",
+      "message": "light: #9AA0AA adjusted to #828890, contrast at least 3:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[0].children[1].palette.other",
+      "message": "dark: #6B707A adjusted to #797D86, contrast at least 3:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[2].style.color",
+      "message": "light: #AA7900 adjusted to #976C00, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[2].style.color",
+      "message": "dark: #AA7900 adjusted to #B48A1F, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[3].children[0].palette.other",
+      "message": "light: #9AA0AA adjusted to #8C919B, contrast at least 3:1"
+    },
+    {
+      "path": "view.children[0].items[0].children[3].children[0].palette.other",
+      "message": "dark: #6B707A adjusted to #6E737C, contrast at least 3:1"
+    },
+    {
+      "path": "view.accent",
+      "message": "dark: #4B67B4 adjusted to #889BCD, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].palette.other",
+      "message": "light: #9AA0AA adjusted to #888D96, contrast at least 3:1"
+    },
+    {
+      "path": "view.children[0].items[1].children[0].children[1].palette.other",
+      "message": "dark: #6B707A adjusted to #787D86, contrast at least 3:1"
+    },
+    {
+      "path": "view.children[0].items[2].children[0].items[3].children[2].style.color",
+      "message": "light: #AA7900 adjusted to #976C00, contrast at least 4.5:1"
+    },
+    {
+      "path": "view.children[0].items[2].children[0].items[3].children[2].style.color",
+      "message": "dark: #AA7900 adjusted to #B48A1F, contrast at least 4.5:1"
+    }
+  ]
+}
